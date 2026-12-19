@@ -163,9 +163,11 @@ Owner: you, before Week 1.
 - [x] Route tests for health, profile, subjects and topics (37 tests in total)
 
 ### Content
-- [ ] Seed Maths 4024 topics and syllabus points in `supabase/seed/`
-- [ ] Seed Physics 5054 topics and syllabus points in `supabase/seed/`
-- [ ] Topic maps written in our own words from the syllabus structure
+- [x] Seed Maths 4024 topics and syllabus points in `supabase/seed/syllabus.sql` (14 topics, 54 points)
+- [x] Seed Physics 5054 topics and syllabus points in `supabase/seed/syllabus.sql` (21 topics, 76 points)
+- [x] Topic maps written in our own words from the syllabus structure (draft)
+- [x] Seed is idempotent: re-running updates rows and keeps ids (checked on an in-memory Postgres)
+- [ ] Seed applied to Supabase with `npm run db:seed`
 - [ ] Subject teacher verifies the topic maps
 
 ### CI
