@@ -5,10 +5,21 @@ import { requestId } from "hono/request-id";
 import { secureHeaders } from "hono/secure-headers";
 import type { Env } from "./config/env";
 import { AppError, errorBody } from "./lib/errors";
-import type { Db } from "./lib/supabase";
+import { createUserClient, type Db } from "./lib/supabase";
+import { createAuthMiddleware, supabaseJwtOptions, type AuthUser, type JwtOptions } from "./middleware/auth";
 import { createHealthRoutes } from "./modules/health/routes";
+import { createProfileRoutes } from "./modules/profile/routes";
 
-export function createApp(env: Env, adminDb: Db) {
+// Overridable so tests can use local signing keys and a fake database.
+export type AppOptions = {
+  jwt?: JwtOptions;
+  userDb?: (user: AuthUser) => Db;
+};
+
+export function createApp(env: Env, adminDb: Db, options: AppOptions = {}) {
+  const authenticate = createAuthMiddleware(options.jwt ?? supabaseJwtOptions(env));
+  const userDb = options.userDb ?? ((user: AuthUser) => createUserClient(env, user.accessToken));
+
   const app = new OpenAPIHono({
     // Runs when a request fails its route's Zod schema.
     defaultHook: (result, c) => {
@@ -31,6 +42,7 @@ export function createApp(env: Env, adminDb: Db) {
   );
 
   app.route("/v1", createHealthRoutes(adminDb));
+  app.route("/v1", createProfileRoutes({ authenticate, userDb }));
 
   app.notFound((c) => c.json(errorBody("not_found", "Route not found."), 404));
 
