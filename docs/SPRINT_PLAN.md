@@ -9,7 +9,7 @@ Legend: `[x]` done, `[ ]` to do. Tick items off in the PR that completes them.
 | Sprint | Backend status |
 | --- | --- |
 | Sprint 0: Accounts and infrastructure | In progress (repos scaffolded, hosting and AI keys open) |
-| Sprint 1: Foundation and API skeleton | In progress (API done, seeds and CI left) |
+| Sprint 1: Foundation and API skeleton | Code complete; teacher check and real-token exit tests left |
 | Sprint 2: RAG library | Not started |
 | Sprint 3: AI drafting and review API | Not started |
 | Sprint 4: Practice and marking | Not started |
@@ -132,8 +132,8 @@ Owner: you, before Week 1.
 - [x] 4. `src/middleware/auth.ts`: Bearer token verification with JWKS, user context, role guards
 - [x] 5. `GET /v1/me` and `PATCH /v1/me`
 - [x] 6. `GET /v1/subjects` and `GET /v1/subjects/:code/topics`, plus `/openapi.json`
-- [ ] 7. Seeds for Maths 4024 and Physics 5054
-- [ ] 8. CI workflow
+- [x] 7. Seeds for Maths 4024 and Physics 5054
+- [x] 8. CI workflow
 
 ### Database: `20261219131500_core.sql`
 - [x] Extensions `vector` and `pg_trgm`
@@ -167,11 +167,12 @@ Owner: you, before Week 1.
 - [x] Seed Physics 5054 topics and syllabus points in `supabase/seed/syllabus.sql` (21 topics, 76 points)
 - [x] Topic maps written in our own words from the syllabus structure (draft)
 - [x] Seed is idempotent: re-running updates rows and keeps ids (checked on an in-memory Postgres)
-- [ ] Seed applied to Supabase with `npm run db:seed`
+- [x] Seed applied to Supabase with `npm run db:seed` (2 subjects, 35 topics, 130 points confirmed live)
 - [ ] Subject teacher verifies the topic maps
 
 ### CI
-- [ ] GitHub Actions: `npm ci`, lint, typecheck, test, build
+- [x] GitHub Actions: `npm ci`, lint, typecheck, test, build (`.github/workflows/ci.yml`)
+- [ ] CI is green on the sprint PR
 
 ### Exit
 - [ ] With a real Supabase token, `GET /v1/me` and `GET /v1/subjects` return correct data
@@ -391,7 +392,7 @@ Track weekly: approval rate, median review time per question, and top rejection 
 
 ## CI
 
-- [ ] GitHub Actions: install, lint, typecheck, unit tests, build (Sprint 1)
+- [x] GitHub Actions: install, lint, typecheck, unit tests, build (Sprint 1)
 - [ ] Migrations applied to a throwaway database in CI
 - [ ] RLS tests in CI
 
