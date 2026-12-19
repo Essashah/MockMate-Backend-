@@ -9,7 +9,7 @@ Legend: `[x]` done, `[ ]` to do. Tick items off in the PR that completes them.
 | Sprint | Backend status |
 | --- | --- |
 | Sprint 0: Accounts and infrastructure | In progress (repos scaffolded, hosting and AI keys open) |
-| Sprint 1: Foundation and API skeleton | In progress |
+| Sprint 1: Foundation and API skeleton | In progress (API done, seeds and CI left) |
 | Sprint 2: RAG library | Not started |
 | Sprint 3: AI drafting and review API | Not started |
 | Sprint 4: Practice and marking | Not started |
@@ -126,14 +126,14 @@ Owner: you, before Week 1.
 **Branch:** `sprint-1/api`.
 
 **Build order** (one commit per step):
-1. `src/config/env.ts`: Zod-validated server env
-2. `src/lib/supabase.ts`: admin client and per-request user client
-3. `src/app.ts` and `src/index.ts`: Hono app, request id, CORS, error handler, `GET /v1/health`
-4. `src/middleware/auth.ts`: Bearer token verification with JWKS, user context, role guards
-5. `GET /v1/me` and `PATCH /v1/me`
-6. `GET /v1/subjects` and `GET /v1/subjects/:code/topics`, plus `/openapi.json`
-7. Seeds for Maths 4024 and Physics 5054
-8. CI workflow
+- [x] 1. `src/config/env.ts`: Zod-validated server env
+- [x] 2. `src/lib/supabase.ts`: admin client and per-request user client
+- [x] 3. `src/app.ts` and `src/index.ts`: Hono app, request id, CORS, error handler, `GET /v1/health`
+- [x] 4. `src/middleware/auth.ts`: Bearer token verification with JWKS, user context, role guards
+- [x] 5. `GET /v1/me` and `PATCH /v1/me`
+- [x] 6. `GET /v1/subjects` and `GET /v1/subjects/:code/topics`, plus `/openapi.json`
+- [ ] 7. Seeds for Maths 4024 and Physics 5054
+- [ ] 8. CI workflow
 
 ### Database: `20261219131500_core.sql`
 - [x] Extensions `vector` and `pg_trgm`
@@ -149,17 +149,18 @@ Owner: you, before Week 1.
 - [x] Migration applied with `npm run db:push`, types generated with `npm run db:types`
 
 ### API
-- [ ] Env validation fails fast with a clear message on missing or bad values
-- [ ] Admin client (secret key) and user client (publishable key + the caller's token)
-- [ ] Hono app with request id, CORS from `CORS_ORIGINS`, JSON error handler, 404 handler
-- [ ] `GET /v1/health` (checks the database connection)
-- [ ] Auth middleware: verifies the Bearer token against Supabase JWKS, rejects missing, expired or forged tokens with 401
-- [ ] Role guards: `requireRole("teacher" | "admin")`, with 403 on failure
-- [ ] `GET /v1/me` returns id, email, name, role, `isPaid`
-- [ ] `PATCH /v1/me` updates `full_name` and `school` only
-- [ ] `GET /v1/subjects` and `GET /v1/subjects/:code/topics` (topics with syllabus points)
-- [ ] `/openapi.json` generated from the Zod route schemas
-- [ ] Unit tests for the env parser and auth middleware (valid, expired, forged, missing token)
+- [x] Env validation fails fast with a clear message on missing or bad values
+- [x] Admin client (secret key) and user client (publishable key + the caller's token)
+- [x] Hono app with request id, CORS from `CORS_ORIGINS`, JSON error handler, 404 handler
+- [x] `GET /v1/health` (checks the database connection)
+- [x] Auth middleware: verifies the Bearer token against Supabase JWKS, rejects missing, expired or forged tokens with 401
+- [x] Role guards: `requireRole("teacher" | "admin")`, with 403 on failure
+- [x] `GET /v1/me` returns id, email, name, role, `isPaid`
+- [x] `PATCH /v1/me` updates `full_name` and `school` only
+- [x] `GET /v1/subjects` and `GET /v1/subjects/:code/topics` (topics with syllabus points)
+- [x] `/openapi.json` generated from the Zod route schemas (OpenAPI 3.1, Bearer scheme)
+- [x] Unit tests for the env parser and auth middleware (valid, expired, forged, missing token)
+- [x] Route tests for health, profile, subjects and topics (37 tests in total)
 
 ### Content
 - [ ] Seed Maths 4024 topics and syllabus points in `supabase/seed/`
@@ -172,7 +173,7 @@ Owner: you, before Week 1.
 
 ### Exit
 - [ ] With a real Supabase token, `GET /v1/me` and `GET /v1/subjects` return correct data
-- [ ] Without a token both return 401
+- [x] Without a token both return 401
 - [ ] Admin role can be set by SQL and `requireRole` respects it
 
 ---

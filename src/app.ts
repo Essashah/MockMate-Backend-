@@ -9,6 +9,7 @@ import { createUserClient, type Db } from "./lib/supabase";
 import { createAuthMiddleware, supabaseJwtOptions, type AuthUser, type JwtOptions } from "./middleware/auth";
 import { createHealthRoutes } from "./modules/health/routes";
 import { createProfileRoutes } from "./modules/profile/routes";
+import { createSyllabusRoutes } from "./modules/syllabus/routes";
 
 // Overridable so tests can use local signing keys and a fake database.
 export type AppOptions = {
@@ -43,6 +44,19 @@ export function createApp(env: Env, adminDb: Db, options: AppOptions = {}) {
 
   app.route("/v1", createHealthRoutes(adminDb));
   app.route("/v1", createProfileRoutes({ authenticate, userDb }));
+  app.route("/v1", createSyllabusRoutes({ authenticate, userDb }));
+
+  // The frontend generates its typed API client from this document.
+  app.openAPIRegistry.registerComponent("securitySchemes", "Bearer", {
+    type: "http",
+    scheme: "bearer",
+    bearerFormat: "JWT",
+    description: "Supabase access token",
+  });
+  app.doc31("/openapi.json", {
+    openapi: "3.1.0",
+    info: { title: "MockMate API", version: "0.1.0" },
+  });
 
   app.notFound((c) => c.json(errorBody("not_found", "Route not found."), 404));
 
