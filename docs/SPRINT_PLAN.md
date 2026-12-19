@@ -9,7 +9,7 @@ Legend: `[x]` done, `[ ]` to do. Tick items off in the PR that completes them.
 | Sprint | Status |
 | --- | --- |
 | Sprint 0: Accounts and infrastructure | In progress |
-| Sprint 1: Foundation | Not started |
+| Sprint 1: Foundation | In progress |
 | Sprint 2: RAG library | Not started |
 | Sprint 3: AI drafting and review queue | Not started |
 | Sprint 4: Practice and marking | Not started |
@@ -50,15 +50,16 @@ Owner: you, before Week 1.
 - [x] `NEXT_PUBLIC_SUPABASE_URL` set in `.env.local`
 - [x] `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` set in `.env.local`
 - [x] `SUPABASE_SECRET_KEY` set in `.env.local`
-- [ ] Confirm project region is `ap-south-1` (Mumbai)
+- [x] Confirm project region is `ap-south-1` (Mumbai)
 - [ ] Save the database password somewhere safe
-- [ ] Enable extensions `vector` (pgvector) and `pg_trgm`
-- [ ] Auth: enable email + password and magic link
-- [ ] Auth: set site URL and redirect URLs (localhost, Vercel preview, production)
-- [ ] Auth: turn on email confirmation
+- [x] Enable extensions `vector` (pgvector) and `pg_trgm` (done by the first migration)
+- [x] Auth: enable email + password and magic link
+- [x] Auth: site URL and redirect URL for localhost
+- [ ] Auth: add Vercel preview and production redirect URLs
+- [ ] Auth: turn email confirmation back on (off during development)
 - [ ] Storage: create bucket `question-assets` (public read, admin and teacher write)
-- [ ] CLI: `npx supabase login`
-- [ ] CLI: `npx supabase link --project-ref jtywgwohyolzitlznczd`
+- [x] CLI: `npx supabase login`
+- [x] CLI: `npx supabase link --project-ref jtywgwohyolzitlznczd`
 
 ### Other services
 - [ ] `ANTHROPIC_API_KEY` set in `.env.local`
@@ -80,18 +81,37 @@ Owner: you, before Week 1.
 
 **Goal:** a user can sign up and log in with the right role, and the topic maps are in the database.
 
-### Database: `0001_core.sql`
-- [ ] `profiles` table: `id` (FK `auth.users`), `full_name`, `role` (`student`/`teacher`/`admin`), `is_paid`, `school`, `created_at`
-- [ ] `subjects` table: `id`, `code` (`4024`, `5054`), `name`
-- [ ] `topics` table: `id`, `subject_id`, `code`, `name`, `order`
-- [ ] `syllabus_points` table: `id`, `topic_id`, `code`, `statement`, `order`
-- [ ] Trigger: create a `profiles` row on `auth.users` insert, default role `student`
-- [ ] Helper functions `is_admin()`, `is_teacher()`, `is_paid()` (`security definer`, read from `profiles`)
-- [ ] RLS: subjects, topics and points readable by logged-in users, writable by admins only
-- [ ] RLS: users can read and update their own profile
-- [ ] Block users from changing their own `role` and `is_paid` (column-level grant or `before update` trigger)
-- [ ] Migration applied with `npx supabase db push`
-- [ ] Types generated with `npm run db:types`
+**Branch:** `sprint-1/foundation`, branched from `main` after the core migration was applied. Merge to `main` through a PR when the exit criteria pass.
+
+**Build order** (one commit per step, so each is reviewable and revertable):
+1. Env validation (`lib/env.ts`) and the three Supabase clients
+2. `proxy.ts` session refresh and optimistic route guard
+3. Data access layer (`lib/auth.ts`): current user, role checks
+4. Auth server actions, `/auth/callback`, login and sign-up pages
+5. App shell, sign out, subjects and topics pages
+6. Seeds for Maths 4024 and Physics 5054
+7. CI workflow
+8. Role guards for `/review` and `/admin`, then manual end-to-end check
+
+**Decisions for this sprint:**
+- Route groups: `(marketing)` for the public landing page, `(auth)` for login and sign-up, `(app)` for signed-in pages.
+- Next.js 16 has Cache Components on, so any component reading the session or cookies must sit inside `<Suspense>`.
+- Server code verifies identity with `getClaims()`, never `getSession()`.
+- `next` redirect targets are validated to same-origin paths only.
+
+### Database: `20261219131500_core.sql`
+- [x] Extensions `vector` and `pg_trgm` enabled in the migration
+- [x] `profiles` table: `id` (FK `auth.users`), `full_name`, `role` (`student`/`teacher`/`admin`), `is_paid`, `school`, `created_at`, `updated_at`
+- [x] `subjects` table: `id`, `code` (`4024`, `5054`), `name`
+- [x] `topics` table: `id`, `subject_id`, `code`, `name`, `sort_order`
+- [x] `syllabus_points` table: `id`, `topic_id`, `code`, `statement`, `sort_order`
+- [x] Trigger: create a `profiles` row on `auth.users` insert, default role `student`
+- [x] Helper functions `private.is_admin()`, `private.is_staff()` (teacher or admin), `private.is_paid()` (`security definer`, not exposed via the API)
+- [x] RLS: subjects, topics and points readable by logged-in users, writable by admins only
+- [x] RLS: users read and update their own profile; staff read all profiles
+- [x] Users can update only `full_name` and `school` (column-level grant), so `role` and `is_paid` are protected
+- [x] Migration applied with `npm run db:push` (`supabase db push --remote`)
+- [x] Types generated with `npm run db:types`
 
 ### App
 - [ ] `lib/supabase/` browser client

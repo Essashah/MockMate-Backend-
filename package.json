@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "db:types": "supabase gen types typescript --linked > lib/supabase/database.types.ts"
+    "db:push": "supabase db push --remote",
+    "db:types": "supabase gen types typescript --remote > lib/supabase/database.types.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
