@@ -71,11 +71,13 @@ Don't upload Cambridge past papers or mark schemes. They are copyrighted. Use th
 
 ## Tech stack
 
-The whole app is in TypeScript, with free tiers to start. It is light on cheap phones and slow data.
+The whole system is in TypeScript, with free tiers to start. It is light on cheap phones and slow data. It is split into two repos: a **frontend** web app and a **backend** REST API, so a future mobile app can reuse the same API.
 
 | Part | Choice | Why |
 | --- | --- | --- |
-| App (pages + backend) | Next.js (TypeScript) | One codebase for the site and its server routes |
+| Frontend (`mockmate-frontend`) | Next.js (TypeScript) | Pages and UI only; no secrets |
+| Backend API (`mockmate`) | Hono (TypeScript) on Node, REST under `/v1`, OpenAPI spec generated from Zod | Typed, fast, streams the AI tutor, reusable by a mobile app |
+| API auth | Supabase access token sent as a Bearer token, verified against Supabase's JWKS | Backend knows who is calling and keeps row-level security in force |
 | Styling | Tailwind CSS | Fast to build, small pages, mobile-first |
 | Database | Supabase Postgres + pgvector | Structured data and RAG search in one place |
 | Login and access | Supabase Auth + row-level security | Students, teachers and admins; free vs paid rules in the database |
@@ -83,7 +85,7 @@ The whole app is in TypeScript, with free tiers to start. It is light on cheap p
 | AI | Claude via the Anthropic TypeScript SDK | Question drafting and tutor chat |
 | Embeddings | Voyage AI | Turns text into vectors for RAG search |
 | Background jobs | Inngest | Long AI drafting runs off the main site |
-| Hosting | Vercel (app) + Supabase, both in the Mumbai region | Closest region to Pakistan |
+| Hosting | Vercel (frontend) + a Node host for the API (Vercel functions or a Mumbai-region host, to be decided) + Supabase in Mumbai | Closest region to Pakistan |
 
 Costs: the free plans are enough to build the MVP and run the pilot. Before charging students, expect about $45 a month: Vercel Pro ($20), because the free plan is non-commercial, and Supabase Pro ($25), because free projects pause after a week with no use.
 
@@ -91,10 +93,10 @@ Later: a mobile app, and payments through JazzCash and Easypaisa.
 
 ## Code structure
 
-One Next.js app. Pages live in `app/`, shared logic in `lib/`, and the database schema in `supabase/`.
+Two repos. The frontend holds pages and UI. The backend holds the API, all business logic, and the database schema.
 
 ```text
-mockmate/
+mockmate-frontend/                Next.js web app (no secrets)
 ├── app/
 │   ├── (marketing)/              landing page, pricing
 │   ├── (auth)/                   login, sign-up
@@ -103,19 +105,32 @@ mockmate/
 │   ├── progress/                 weak-topic dashboard
 │   ├── tutor/                    AI chat
 │   ├── review/                   teacher queue: approve, edit, reject
-│   ├── admin/                    users, paid switch
-│   └── api/                      tutor streaming, marking, Inngest endpoint
+│   └── admin/                    users, paid switch
 ├── components/                   shared UI (question card, timer, charts)
-├── lib/
-│   ├── supabase/                 browser and server clients
+├── lib/                          env, Supabase auth clients, typed API client
+└── proxy.ts                      session refresh and login redirect
+
+mockmate/                         backend API (this repo)
+├── src/
+│   ├── index.ts                  server entry
+│   ├── app.ts                    Hono app, CORS, error handling, /openapi.json
+│   ├── config/                   validated env
+│   ├── middleware/               JWT verification, role and paid guards
+│   ├── lib/                      Supabase clients, generated DB types
+│   ├── modules/                  one folder per feature, mounted under /v1
+│   │   ├── health/  profile/  syllabus/
+│   │   ├── questions/  practice/  papers/
+│   │   ├── tutor/                streaming AI chat
+│   │   └── admin/
 │   ├── ai/                       Claude calls and prompts
 │   ├── rag/                      chunk, embed, search
-│   └── marking/                  MCQ and numeric answer checks
-├── inngest/                      background jobs: ingest sources, draft questions
+│   ├── marking/                  MCQ and numeric answer checks
+│   └── inngest/                  background jobs: ingest sources, draft questions
 ├── supabase/
 │   ├── migrations/               tables, pgvector, row-level security
 │   └── seed/                     Maths and Physics topic maps
-└── scripts/                      one-off tools (load source books)
+├── scripts/                      one-off tools (load source books)
+└── docs/                         this plan and the sprint plan
 ```
 
 Key data: **Subject → Topic → SyllabusPoint → Question** (status: draft, approved or rejected), plus **Attempt** (a student's answer and result) and **TopicScore** (a student's running strength per topic).
