@@ -1,6 +1,6 @@
 # MockMate
 
-O Level exam practice platform: timed papers, instant marking, worked answers. See the [MVP plan](docs/MVP_PLAN.md).
+O Level exam practice platform: timed papers, instant marking, worked answers. See the [MVP plan](docs/MVP_PLAN.md) and [Sprint plan](docs/SPRINT_PLAN.md).
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
