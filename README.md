@@ -1,40 +1,50 @@
-# MockMate
+# MockMate Backend
 
-O Level exam practice platform: timed papers, instant marking, worked answers. See the [MVP plan](docs/MVP_PLAN.md) and [Sprint plan](docs/SPRINT_PLAN.md).
+REST API for MockMate, an O Level exam practice platform: timed papers, instant marking, worked answers. Built with Node 22, TypeScript and Hono, on top of Supabase (Postgres, Auth, pgvector).
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+The web app lives in the separate `mockmate-frontend` repo. Planning docs: [MVP plan](docs/MVP_PLAN.md) and [Sprint plan](docs/SPRINT_PLAN.md).
 
-## Getting Started
-
-First, run the development server:
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # then fill in the values
+npm install
+npm run dev                  # http://localhost:4000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node 22.12 or newer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Dev server with reload, loads `.env.local` |
+| `npm run build` | Bundle to `dist/` |
+| `npm start` | Run the built server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Vitest |
+| `npm run db:push` | Apply `supabase/migrations/` to the linked Supabase project |
+| `npm run db:types` | Regenerate `src/lib/database.types.ts` from the live schema |
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+  index.ts        server entry
+  app.ts          Hono app
+  config/         validated env
+  middleware/     auth and role guards
+  lib/            Supabase clients, generated DB types
+  modules/        one folder per feature, mounted under /v1
+  inngest/        background jobs
+supabase/         migrations and seeds
+scripts/          one-off tools
+docs/             plans
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Security notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The secret key, Anthropic, Voyage and Inngest keys exist only here, never in the frontend.
+- Every request is authenticated with the user's Supabase access token, verified against the project's JWKS. Queries run as that user, so row-level security stays in force.
+- Schema changes go through migrations only. Never edit the schema in the dashboard.

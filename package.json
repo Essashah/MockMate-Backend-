@@ -1,49 +1,42 @@
 {
-  "name": "mockmate",
+  "name": "mockmate-backend",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "tsx watch --env-file=.env.local src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
     "db:push": "supabase db push --remote",
-    "db:types": "supabase gen types typescript --remote > lib/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --remote > src/lib/database.types.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
-    "@supabase/ssr": "^0.12.7",
+    "@hono/node-server": "^2.1.13",
+    "@hono/zod-openapi": "^1.6.4",
     "@supabase/supabase-js": "^2.120.1",
+    "hono": "^5.0.3",
     "inngest": "^4.28.1",
-    "katex": "^0.19.1",
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "server-only": "^0.0.1",
+    "jose": "^6.3.1",
     "voyageai": "^0.6.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/react": "^16.3.3",
-    "@types/katex": "^0.16.8",
+    "@eslint/js": "^10",
     "@types/node": "^22.20.8",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10",
-    "eslint-config-next": "16.5.3",
-    "jsdom": "^31.3.0",
     "supabase": "^3.7.0",
-    "tailwindcss": "4.3.3",
+    "tsup": "^8.5.0",
     "tsx": "^4.23.16",
     "typescript": "^5",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   }
 }

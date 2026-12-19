@@ -1,14 +1,12 @@
-import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [react()],
   resolve: {
     tsconfigPaths: true,
   },
   test: {
-    environment: "jsdom",
+    environment: "node",
+    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
     passWithNoTests: true,
-    exclude: ["node_modules/**", ".next/**", "e2e/**"],
   },
 });
