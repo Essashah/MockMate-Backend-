@@ -31,3 +31,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+      # Catches Dockerfile or lockfile breakage before it reaches a deploy.
+      - run: docker build -t mockmate-api:ci .
