@@ -27,6 +27,15 @@ Requires Node 22.12 or newer.
 | `npm run db:push` | Apply `supabase/migrations/` to the linked Supabase project |
 | `npm run db:types` | Regenerate `src/lib/database.types.ts` from the live schema |
 
+## Docker
+
+```bash
+docker build -t mockmate-api .
+docker run --rm --env-file .env.local -p 4000:4000 mockmate-api
+```
+
+Config is read from the environment at runtime; the image contains no secrets (`.env*` is excluded by `.dockerignore`).
+
 ## Layout
 
 ```text
