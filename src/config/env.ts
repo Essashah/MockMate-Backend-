@@ -19,6 +19,7 @@ const envSchema = z.object({
 
   // Optional until the sprint that first uses each service.
   ANTHROPIC_API_KEY: z.string().optional(),
+  GEMINI_API_KEY: z.string().optional(),
   VOYAGE_API_KEY: z.string().optional(),
   INNGEST_EVENT_KEY: z.string().optional(),
   INNGEST_SIGNING_KEY: z.string().optional(),

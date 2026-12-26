@@ -341,6 +341,7 @@ Owner: you, before Week 1.
 **Branch:** `sprint-7/hardening`.
 
 - [ ] Admin endpoints: user search, `is_paid` toggle, role change, content stats, reported-question triage
+- [ ] Staff membership stays `profiles.role` (`teacher` or `admin`). An admin adds or removes staff through the role-change endpoint. Students cannot promote themselves. Staff-only routes keep returning 403 for students.
 - [ ] Rate limits on `/v1/*` (stricter on `/v1/tutor` and `/v1/practice/answer`)
 - [ ] Security pass: audit every RLS policy, verify no answers leak before submission, verify the secret key is never logged or returned, check CORS is limited to the real frontend origins
 - [ ] `npm audit` clean

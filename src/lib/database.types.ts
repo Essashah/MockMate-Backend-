@@ -70,6 +70,93 @@ export type Database = {
         }
         Relationships: []
       }
+      source_chunks: {
+        Row: {
+          content: string
+          content_hash: string
+          created_at: string
+          embedding: string
+          id: string
+          section: string | null
+          source_id: string
+          tokens: number
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          content_hash: string
+          created_at?: string
+          embedding: string
+          id?: string
+          section?: string | null
+          source_id: string
+          tokens: number
+        }
+        Update: {
+          content?: string
+          content_hash?: string
+          created_at?: string
+          embedding?: string
+          id?: string
+          section?: string | null
+          source_id?: string
+          tokens?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_chunks_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sources: {
+        Row: {
+          attribution: string
+          author: string | null
+          content_hash: string
+          created_at: string
+          id: string
+          license: string
+          subject_id: string | null
+          title: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attribution: string
+          author?: string | null
+          content_hash: string
+          created_at?: string
+          id?: string
+          license: string
+          subject_id?: string | null
+          title: string
+          url?: string | null
+        }
+        Update: {
+          attribution?: string
+          author?: string | null
+          content_hash?: string
+          created_at?: string
+          id?: string
+          license?: string
+          subject_id?: string | null
+          title?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sources_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subjects: {
         Row: {
           code: string
@@ -169,7 +256,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      match_chunks: {
+        Args: {
+          filter_subject_id?: string
+          match_count?: number
+          query_embedding: string
+        }
+        Returns: {
+          attribution: string
+          content: string
+          id: string
+          section: string
+          similarity: number
+          source_id: string
+          title: string
+        }[]
+      }
     }
     Enums: {
       user_role: "student" | "teacher" | "admin"
