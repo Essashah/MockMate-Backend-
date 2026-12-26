@@ -8,8 +8,11 @@
 -- content. Point 1.14, calculator use, is left out until Paper 2 is added.
 -- Matrices and loci are not in the current syllabus and are removed on re-seed.
 --
+-- 5054 follows the 2026-2028 syllabus: six topics. The old 21-topic map is removed
+-- on re-seed. Space physics and momentum are included.
+--
 -- Safe to re-run: every insert upserts on the natural key, so edits here update existing
--- rows and keep their ids. 4024 topics and points that are no longer listed are deleted.
+-- rows and keep their ids. Topics and points that are no longer listed are deleted.
 -- Apply with: npm run db:seed
 
 begin;
@@ -36,27 +39,12 @@ from (values
   ('4024', '8', 'Probability',                 8),
   ('4024', '9', 'Statistics',                  9),
 
-  ('5054', '1',  'Physical quantities and measurement', 1),
-  ('5054', '2',  'Motion',                              2),
-  ('5054', '3',  'Mass, weight and density',            3),
-  ('5054', '4',  'Forces',                              4),
-  ('5054', '5',  'Energy, work and power',              5),
-  ('5054', '6',  'Pressure',                            6),
-  ('5054', '7',  'Kinetic particle model of matter',    7),
-  ('5054', '8',  'Thermal properties and temperature',  8),
-  ('5054', '9',  'Transfer of thermal energy',          9),
-  ('5054', '10', 'General wave properties',            10),
-  ('5054', '11', 'Light',                              11),
-  ('5054', '12', 'Electromagnetic spectrum',           12),
-  ('5054', '13', 'Sound',                              13),
-  ('5054', '14', 'Static electricity',                 14),
-  ('5054', '15', 'Current electricity',                15),
-  ('5054', '16', 'D.C. circuits',                      16),
-  ('5054', '17', 'Practical electricity',              17),
-  ('5054', '18', 'Magnetism and electromagnetism',     18),
-  ('5054', '19', 'Electromagnetic induction',          19),
-  ('5054', '20', 'The nuclear atom',                   20),
-  ('5054', '21', 'Radioactivity',                      21)
+  ('5054', '1', 'Motion, forces and energy',     1),
+  ('5054', '2', 'Thermal physics',               2),
+  ('5054', '3', 'Waves',                         3),
+  ('5054', '4', 'Electricity and magnetism',     4),
+  ('5054', '5', 'Nuclear physics',               5),
+  ('5054', '6', 'Space physics',                 6)
 ) as v (subject_code, code, name, sort_order)
 join public.subjects s on s.code = v.subject_code
 on conflict (subject_id, code) do update
@@ -145,103 +133,37 @@ from (values
   ('4024', '9', '9.6', 'Use cumulative frequency diagrams to estimate the median, quartiles and interquartile range', 6),
   ('4024', '9', '9.7', 'Draw and interpret histograms and calculate with frequency density', 7),
 
-  -- Physics 5054
-  ('5054', '1', '1.1', 'Measure length, volume and time with suitable instruments and read scales accurately', 1),
-  ('5054', '1', '1.2', 'Distinguish scalar quantities from vector quantities', 2),
-  ('5054', '1', '1.3', 'Use SI units, prefixes and standard form', 3),
-  ('5054', '1', '1.4', 'Improve reliability by repeating readings and finding averages', 4),
+  -- Physics 5054, 2026-2028 syllabus. Point wording is our own.
+  ('5054', '1', '1.1', 'Measure length, volume and time, and distinguish scalars from vectors', 1),
+  ('5054', '1', '1.2', 'Define speed, velocity and acceleration, and interpret motion graphs', 2),
+  ('5054', '1', '1.3', 'Distinguish mass from weight and use gravitational field strength', 3),
+  ('5054', '1', '1.4', 'Define density and determine it for liquids and solids', 4),
+  ('5054', '1', '1.5', 'Use forces, friction, springs, circular motion, moments and centre of gravity', 5),
+  ('5054', '1', '1.6', 'Use momentum, impulse and conservation of momentum', 6),
+  ('5054', '1', '1.7', 'Use energy stores, work, power, efficiency and energy resources', 7),
+  ('5054', '1', '1.8', 'Calculate pressure in solids and liquids', 8),
 
-  ('5054', '2', '2.1', 'Define and calculate speed, velocity and acceleration', 1),
-  ('5054', '2', '2.2', 'Interpret distance-time and speed-time graphs', 2),
-  ('5054', '2', '2.3', 'Use the gradient and area of a speed-time graph to find acceleration and distance', 3),
-  ('5054', '2', '2.4', 'Describe free fall, air resistance and terminal velocity', 4),
+  ('5054', '2', '2.1', 'Describe states of matter and the kinetic particle model', 1),
+  ('5054', '2', '2.2', 'Use thermal expansion, specific heat capacity, latent heat and evaporation', 2),
+  ('5054', '2', '2.3', 'Describe conduction, convection and radiation', 3),
 
-  ('5054', '3', '3.1', 'Distinguish mass from weight and use weight = mass x gravitational field strength', 1),
-  ('5054', '3', '3.2', 'Calculate density and measure it for regular and irregular solids and for liquids', 2),
-  ('5054', '3', '3.3', 'Explain floating and sinking in terms of density', 3),
+  ('5054', '3', '3.1', 'Describe wave properties and use the wave equation', 1),
+  ('5054', '3', '3.2', 'Use reflection, refraction, lenses and dispersion of light', 2),
+  ('5054', '3', '3.3', 'Describe the electromagnetic spectrum, its uses and its dangers', 3),
+  ('5054', '3', '3.4', 'Describe sound waves, echoes, speed of sound and ultrasound', 4),
 
-  ('5054', '4', '4.1', 'Describe how forces change the shape, size, speed or direction of an object', 1),
-  ('5054', '4', '4.2', 'Find the resultant of forces along a line and use force = mass x acceleration', 2),
-  ('5054', '4', '4.3', 'Describe the extension of springs and the limit of proportionality', 3),
-  ('5054', '4', '4.4', 'Describe friction and the force needed for circular motion', 4),
-  ('5054', '4', '4.5', 'Calculate moments and apply the principle of moments to objects in equilibrium', 5),
-  ('5054', '4', '4.6', 'Describe centre of gravity and its effect on stability', 6),
+  ('5054', '4', '4.1', 'Describe magnets, magnetic materials and magnetic fields', 1),
+  ('5054', '4', '4.2', 'Use charge, current, e.m.f., potential difference and resistance', 2),
+  ('5054', '4', '4.3', 'Draw circuits and calculate series, parallel and potential divider values', 3),
+  ('5054', '4', '4.4', 'Calculate electrical power and energy cost, and describe mains safety', 4),
+  ('5054', '4', '4.5', 'Describe electromagnetic induction, generators, motors and transformers', 5),
+  ('5054', '4', '4.6', 'Use an oscilloscope to display waveforms and measure p.d. and time', 6),
 
-  ('5054', '5', '5.1', 'Name energy stores and transfers and state the conservation of energy', 1),
-  ('5054', '5', '5.2', 'Calculate gravitational potential energy and kinetic energy', 2),
-  ('5054', '5', '5.3', 'Calculate work done and power', 3),
-  ('5054', '5', '5.4', 'Compare energy resources and calculate the efficiency of a device', 4),
+  ('5054', '5', '5.1', 'Describe atomic structure, ions, isotopes and nuclide notation', 1),
+  ('5054', '5', '5.2', 'Describe radioactivity, decay, fission, fusion, half-life and safety', 2),
 
-  ('5054', '6', '6.1', 'Calculate pressure from force and area', 1),
-  ('5054', '6', '6.2', 'Calculate the pressure in a liquid from its depth and density', 2),
-  ('5054', '6', '6.3', 'Describe atmospheric pressure and how barometers and manometers measure pressure', 3),
-
-  ('5054', '7', '7.1', 'Describe the arrangement and motion of particles in solids, liquids and gases', 1),
-  ('5054', '7', '7.2', 'Explain gas pressure using particle collisions and relate it to temperature and volume', 2),
-  ('5054', '7', '7.3', 'Explain Brownian motion as evidence for moving particles', 3),
-
-  ('5054', '8', '8.1', 'Describe thermal expansion and its uses and consequences', 1),
-  ('5054', '8', '8.2', 'Use specific heat capacity and specific latent heat in calculations', 2),
-  ('5054', '8', '8.3', 'Describe how thermometers and temperature scales are defined', 3),
-  ('5054', '8', '8.4', 'Distinguish evaporation from boiling', 4),
-
-  ('5054', '9', '9.1', 'Describe conduction, convection and radiation with examples', 1),
-  ('5054', '9', '9.2', 'Explain how surface colour and texture affect radiation', 2),
-  ('5054', '9', '9.3', 'Explain how insulation and the vacuum flask reduce heat transfer', 3),
-
-  ('5054', '10', '10.1', 'Describe transverse and longitudinal waves with examples', 1),
-  ('5054', '10', '10.2', 'Define amplitude, wavelength, frequency, period and wavefront', 2),
-  ('5054', '10', '10.3', 'Use the wave equation: speed = frequency x wavelength', 3),
-  ('5054', '10', '10.4', 'Describe reflection, refraction and diffraction of waves, for example in a ripple tank', 4),
-
-  ('5054', '11', '11.1', 'Apply the law of reflection and describe images formed by plane mirrors', 1),
-  ('5054', '11', '11.2', 'Describe refraction and use refractive index and the critical angle', 2),
-  ('5054', '11', '11.3', 'Describe total internal reflection and its uses, such as optical fibres', 3),
-  ('5054', '11', '11.4', 'Draw ray diagrams for thin lenses and describe uses such as the magnifying glass', 4),
-
-  ('5054', '12', '12.1', 'List the regions of the electromagnetic spectrum in order of wavelength and frequency', 1),
-  ('5054', '12', '12.2', 'State the properties all electromagnetic waves share', 2),
-  ('5054', '12', '12.3', 'Describe the uses and dangers of each region', 3),
-
-  ('5054', '13', '13.1', 'Describe how sound is produced and why it needs a medium to travel', 1),
-  ('5054', '13', '13.2', 'Relate pitch to frequency and loudness to amplitude', 2),
-  ('5054', '13', '13.3', 'Measure the speed of sound and compare it in solids, liquids and gases', 3),
-  ('5054', '13', '13.4', 'Describe ultrasound and its uses', 4),
-
-  ('5054', '14', '14.1', 'Describe charging by friction and the forces between charges', 1),
-  ('5054', '14', '14.2', 'Explain charging by induction and the difference between conductors and insulators', 2),
-  ('5054', '14', '14.3', 'Describe electric fields and the uses and dangers of static electricity', 3),
-
-  ('5054', '15', '15.1', 'Define current, charge, potential difference, e.m.f. and resistance', 1),
-  ('5054', '15', '15.2', 'Use V = IR and Q = It', 2),
-  ('5054', '15', '15.3', 'Describe how resistance depends on a wire and the I-V graphs of a resistor, lamp and diode', 3),
-  ('5054', '15', '15.4', 'Calculate electrical power and energy using P = IV and E = IVt', 4),
-
-  ('5054', '16', '16.1', 'Draw and interpret circuit diagrams using standard symbols', 1),
-  ('5054', '16', '16.2', 'Calculate current, potential difference and resistance in series and parallel circuits', 2),
-  ('5054', '16', '16.3', 'Describe light-dependent resistors and thermistors and their uses', 3),
-  ('5054', '16', '16.4', 'Explain how a potential divider gives a variable output voltage', 4),
-
-  ('5054', '17', '17.1', 'Describe the uses and hazards of mains electricity', 1),
-  ('5054', '17', '17.2', 'Explain the roles of fuses, circuit breakers, earthing and double insulation', 2),
-  ('5054', '17', '17.3', 'Calculate the cost of electrical energy in kilowatt-hours', 3),
-
-  ('5054', '18', '18.1', 'Describe magnetic materials, poles and the field around a magnet', 1),
-  ('5054', '18', '18.2', 'Describe the magnetic field around a current-carrying wire and a solenoid', 2),
-  ('5054', '18', '18.3', 'Describe the force on a current-carrying conductor and how a d.c. motor works', 3),
-  ('5054', '18', '18.4', 'Describe electromagnets and their uses', 4),
-
-  ('5054', '19', '19.1', 'Describe induced e.m.f. and the factors that change its size', 1),
-  ('5054', '19', '19.2', 'Explain how an a.c. generator works', 2),
-  ('5054', '19', '19.3', 'Explain transformers, the turns ratio and high-voltage power transmission', 3),
-
-  ('5054', '20', '20.1', 'Describe the nuclear model of the atom and the evidence from alpha-particle scattering', 1),
-  ('5054', '20', '20.2', 'Use proton number, nucleon number and isotope notation', 2),
-
-  ('5054', '21', '21.1', 'Compare alpha, beta and gamma radiation: nature, penetration and ionising effect', 1),
-  ('5054', '21', '21.2', 'Describe how radiation is detected and what background radiation is', 2),
-  ('5054', '21', '21.3', 'Explain radioactive decay and half-life, and use half-life in calculations', 3),
-  ('5054', '21', '21.4', 'Describe the uses of radioactive materials and the safety precautions needed', 4)
+  ('5054', '6', '6.1', 'Describe the Earth, the Solar System, orbits and gravitational fields', 1),
+  ('5054', '6', '6.2', 'Describe stars, galaxies, stellar life cycles, redshift and the Big Bang', 2)
 ) as v (subject_code, topic_code, code, statement, sort_order)
 join public.subjects s on s.code = v.subject_code
 join public.topics t on t.subject_id = s.id and t.code = v.topic_code
@@ -282,5 +204,31 @@ using public.subjects s
 where t.subject_id = s.id
   and s.code = '4024'
   and t.code not in ('1', '2', '3', '4', '5', '6', '7', '8', '9');
+
+-- Drop 5054 points and topics that the current syllabus no longer uses.
+delete from public.syllabus_points sp
+using public.topics t, public.subjects s
+where sp.topic_id = t.id
+  and t.subject_id = s.id
+  and s.code = '5054'
+  and (t.code, sp.code) not in (
+    select v.topic_code, v.point_code
+    from (values
+      ('1', '1.1'), ('1', '1.2'), ('1', '1.3'), ('1', '1.4'),
+      ('1', '1.5'), ('1', '1.6'), ('1', '1.7'), ('1', '1.8'),
+      ('2', '2.1'), ('2', '2.2'), ('2', '2.3'),
+      ('3', '3.1'), ('3', '3.2'), ('3', '3.3'), ('3', '3.4'),
+      ('4', '4.1'), ('4', '4.2'), ('4', '4.3'), ('4', '4.4'),
+      ('4', '4.5'), ('4', '4.6'),
+      ('5', '5.1'), ('5', '5.2'),
+      ('6', '6.1'), ('6', '6.2')
+    ) as v (topic_code, point_code)
+  );
+
+delete from public.topics t
+using public.subjects s
+where t.subject_id = s.id
+  and s.code = '5054'
+  and t.code not in ('1', '2', '3', '4', '5', '6');
 
 commit;
