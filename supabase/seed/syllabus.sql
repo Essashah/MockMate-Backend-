@@ -4,8 +4,12 @@
 -- the two syllabuses (not copied from Cambridge text). A subject teacher must verify
 -- coverage before this is treated as final.
 --
+-- 4024 follows the 2025-2027 syllabus: nine topics. Paper 1 and Paper 2 share that
+-- content. Point 1.14, calculator use, is left out until Paper 2 is added.
+-- Matrices and loci are not in the current syllabus and are removed on re-seed.
+--
 -- Safe to re-run: every insert upserts on the natural key, so edits here update existing
--- rows and keep their ids. Rows removed from this file are NOT deleted from the database.
+-- rows and keep their ids. 4024 topics and points that are no longer listed are deleted.
 -- Apply with: npm run db:seed
 
 begin;
@@ -22,20 +26,15 @@ on conflict (code) do update set name = excluded.name;
 insert into public.topics (subject_id, code, name, sort_order)
 select s.id, v.code, v.name, v.sort_order
 from (values
-  ('4024', '1',  'Number',                         1),
-  ('4024', '2',  'Sets',                           2),
-  ('4024', '3',  'Algebraic manipulation',         3),
-  ('4024', '4',  'Equations and inequalities',     4),
-  ('4024', '5',  'Sequences and variation',        5),
-  ('4024', '6',  'Graphs and functions',           6),
-  ('4024', '7',  'Geometry',                       7),
-  ('4024', '8',  'Mensuration',                    8),
-  ('4024', '9',  'Coordinate geometry',            9),
-  ('4024', '10', 'Trigonometry',                  10),
-  ('4024', '11', 'Vectors',                       11),
-  ('4024', '12', 'Matrices and transformations',  12),
-  ('4024', '13', 'Probability',                   13),
-  ('4024', '14', 'Statistics',                    14),
+  ('4024', '1', 'Number',                      1),
+  ('4024', '2', 'Algebra and graphs',          2),
+  ('4024', '3', 'Coordinate geometry',         3),
+  ('4024', '4', 'Geometry',                    4),
+  ('4024', '5', 'Mensuration',                 5),
+  ('4024', '6', 'Trigonometry',                6),
+  ('4024', '7', 'Transformations and vectors', 7),
+  ('4024', '8', 'Probability',                 8),
+  ('4024', '9', 'Statistics',                  9),
 
   ('5054', '1',  'Physical quantities and measurement', 1),
   ('5054', '2',  'Motion',                              2),
@@ -69,74 +68,82 @@ on conflict (subject_id, code) do update
 insert into public.syllabus_points (topic_id, code, statement, sort_order)
 select t.id, v.code, v.statement, v.sort_order
 from (values
-  -- Mathematics 4024
-  ('4024', '1', '1.1', 'Classify integers, primes, factors, multiples, squares, cubes and roots, and find the HCF and LCM', 1),
-  ('4024', '1', '1.2', 'Work with fractions, decimals and percentages and convert between them', 2),
-  ('4024', '1', '1.3', 'Use ratio, proportion, rates and speed in context', 3),
-  ('4024', '1', '1.4', 'Calculate percentage change, simple and compound interest, and profit and loss', 4),
-  ('4024', '1', '1.5', 'Apply the laws of indices and write numbers in standard form', 5),
-  ('4024', '1', '1.6', 'Round, estimate and give answers to a stated degree of accuracy', 6),
+  -- Mathematics 4024, Paper 1 scope. Calculator use (1.14) is omitted until Paper 2.
+  ('4024', '1', '1.1', 'Identify types of number, including primes, factors, multiples, HCF, LCM and reciprocals', 1),
+  ('4024', '1', '1.2', 'Use set language, notation and Venn diagrams for up to three sets', 2),
+  ('4024', '1', '1.3', 'Calculate with squares, cubes, roots and other powers of numbers', 3),
+  ('4024', '1', '1.4', 'Convert between fractions, decimals, recurring decimals and percentages', 4),
+  ('4024', '1', '1.5', 'Order quantities and use the symbols for equal, not equal and inequalities', 5),
+  ('4024', '1', '1.6', 'Use the four operations with integers, fractions and decimals, including brackets', 6),
+  ('4024', '1', '1.7', 'Use positive, zero, negative and fractional indices and the rules of indices', 7),
+  ('4024', '1', '1.8', 'Write numbers in standard form and calculate with them', 8),
+  ('4024', '1', '1.9', 'Round values and estimate calculations to a suitable degree of accuracy', 9),
+  ('4024', '1', '1.10', 'Find upper and lower bounds for rounded measurements and calculations', 10),
+  ('4024', '1', '1.11', 'Simplify ratios, share a quantity in a given ratio and use proportion', 11),
+  ('4024', '1', '1.12', 'Solve problems involving rates, including average speed', 12),
+  ('4024', '1', '1.13', 'Calculate percentages, percentage change, reverse percentages and interest', 13),
+  ('4024', '1', '1.15', 'Calculate with time units and read clocks and timetables', 14),
+  ('4024', '1', '1.16', 'Calculate with money and convert between currencies', 15),
+  ('4024', '1', '1.17', 'Solve problems involving exponential growth and decay', 16),
+  ('4024', '1', '1.18', 'Simplify surds and rationalise a denominator', 17),
 
-  ('4024', '2', '2.1', 'Use set language and notation: elements, subsets, union, intersection and complement', 1),
-  ('4024', '2', '2.2', 'Represent sets and their relationships on Venn diagrams', 2),
-  ('4024', '2', '2.3', 'Solve counting problems using Venn diagrams', 3),
+  ('4024', '2', '2.1', 'Use letters for unknown numbers and substitute values into expressions', 1),
+  ('4024', '2', '2.2', 'Expand, simplify and factorise algebraic expressions, including completing the square', 2),
+  ('4024', '2', '2.3', 'Simplify algebraic fractions and rational expressions', 3),
+  ('4024', '2', '2.4', 'Use the rules of indices with algebraic terms', 4),
+  ('4024', '2', '2.5', 'Solve linear, simultaneous, quadratic and fractional equations, and change the subject of a formula', 5),
+  ('4024', '2', '2.6', 'Solve linear inequalities and show them on a number line or graph', 6),
+  ('4024', '2', '2.7', 'Continue sequences and find the nth term', 7),
+  ('4024', '2', '2.8', 'Write direct and inverse proportion algebraically and find unknown values', 8),
+  ('4024', '2', '2.9', 'Interpret practical graphs, including distance-time and speed-time graphs', 9),
+  ('4024', '2', '2.10', 'Draw and interpret graphs of functions and solve equations graphically', 10),
+  ('4024', '2', '2.11', 'Recognise and sketch linear, quadratic, cubic, reciprocal and exponential graphs', 11),
+  ('4024', '2', '2.12', 'Use function notation, domain, range, inverse functions and composite functions', 12),
 
-  ('4024', '3', '3.1', 'Substitute into and simplify algebraic expressions', 1),
-  ('4024', '3', '3.2', 'Expand brackets and factorise expressions, including quadratics and differences of two squares', 2),
-  ('4024', '3', '3.3', 'Simplify, add, subtract, multiply and divide algebraic fractions', 3),
-  ('4024', '3', '3.4', 'Apply the laws of indices to algebraic terms', 4),
-  ('4024', '3', '3.5', 'Change the subject of a formula', 5),
+  ('4024', '3', '3.1', 'Use and interpret coordinates in two dimensions', 1),
+  ('4024', '3', '3.2', 'Draw straight-line graphs from linear equations', 2),
+  ('4024', '3', '3.3', 'Find the gradient of a straight line from a graph or from two points', 3),
+  ('4024', '3', '3.4', 'Find the length and midpoint of a line segment', 4),
+  ('4024', '3', '3.5', 'Find and interpret the equation of a straight line', 5),
+  ('4024', '3', '3.6', 'Find the gradient and equation of a line parallel to a given line', 6),
+  ('4024', '3', '3.7', 'Find the gradient and equation of a line perpendicular to a given line', 7),
 
-  ('4024', '4', '4.1', 'Solve linear equations, including those formed from word problems', 1),
-  ('4024', '4', '4.2', 'Solve pairs of simultaneous linear equations', 2),
-  ('4024', '4', '4.3', 'Solve quadratic equations by factorising, completing the square and the formula', 3),
-  ('4024', '4', '4.4', 'Solve linear inequalities and show the solution on a number line', 4),
-  ('4024', '4', '4.5', 'Solve equations that contain algebraic fractions', 5),
+  ('4024', '4', '4.1', 'Use the vocabulary of lines, angles, polygons, circles and solids', 1),
+  ('4024', '4', '4.2', 'Measure and draw lines and angles, construct a triangle from three sides, and use nets', 2),
+  ('4024', '4', '4.3', 'Draw and interpret scale drawings and three-figure bearings', 3),
+  ('4024', '4', '4.4', 'Use similarity to find lengths, areas and volumes', 4),
+  ('4024', '4', '4.5', 'Recognise line symmetry and rotational symmetry in plane shapes and solids', 5),
+  ('4024', '4', '4.6', 'Calculate angles using line, triangle, polygon and parallel-line facts', 6),
+  ('4024', '4', '4.7', 'Use circle angle theorems, including the alternate segment theorem', 7),
+  ('4024', '4', '4.8', 'Use symmetry properties of chords and tangents in a circle', 8),
 
-  ('4024', '5', '5.1', 'Continue number patterns and find the nth term of a sequence', 1),
-  ('4024', '5', '5.2', 'Solve problems involving direct and inverse variation', 2),
+  ('4024', '5', '5.1', 'Convert between metric units of length, area, volume, capacity and mass', 1),
+  ('4024', '5', '5.2', 'Find the perimeter and area of rectangles, triangles, parallelograms and trapezia', 2),
+  ('4024', '5', '5.3', 'Find the circumference and area of a circle, and the length and area of arcs and sectors', 3),
+  ('4024', '5', '5.4', 'Find the surface area and volume of common solids', 4),
+  ('4024', '5', '5.5', 'Solve problems with compound shapes and parts of shapes or solids', 5),
 
-  ('4024', '6', '6.1', 'Plot and interpret linear, quadratic and reciprocal graphs', 1),
-  ('4024', '6', '6.2', 'Read values, gradients and turning points from a graph', 2),
-  ('4024', '6', '6.3', 'Interpret distance-time and speed-time graphs', 3),
-  ('4024', '6', '6.4', 'Use function notation and find inverse and composite functions', 4),
-  ('4024', '6', '6.5', 'Solve equations and inequalities graphically', 5),
+  ('4024', '6', '6.1', 'Use Pythagoras theorem in right-angled triangles', 1),
+  ('4024', '6', '6.2', 'Use sine, cosine and tangent in right-angled triangles, including elevation and depression', 2),
+  ('4024', '6', '6.3', 'Use the sine rule, cosine rule and the area formula for any triangle', 3),
+  ('4024', '6', '6.4', 'Solve three-dimensional problems with Pythagoras and trigonometry', 4),
 
-  ('4024', '7', '7.1', 'Use angle facts for lines, triangles, parallel lines and polygons', 1),
-  ('4024', '7', '7.2', 'Apply the angle and tangent properties of circles', 2),
-  ('4024', '7', '7.3', 'Recognise congruent and similar shapes and use scale factors for lengths, areas and volumes', 3),
-  ('4024', '7', '7.4', 'Identify line symmetry and rotational symmetry', 4),
-  ('4024', '7', '7.5', 'Construct triangles and loci, and use scale drawings and bearings', 5),
+  ('4024', '7', '7.1', 'Describe and draw reflections, rotations, enlargements and translations', 1),
+  ('4024', '7', '7.2', 'Write vectors in column form, and add, subtract and scale them', 2),
+  ('4024', '7', '7.3', 'Calculate the magnitude of a column vector', 3),
+  ('4024', '7', '7.4', 'Use position vectors and vector geometry to solve problems', 4),
 
-  ('4024', '8', '8.1', 'Calculate the perimeter and area of plane shapes, including circles, sectors and compound shapes', 1),
-  ('4024', '8', '8.2', 'Calculate the surface area and volume of prisms, cylinders, pyramids, cones and spheres', 2),
-  ('4024', '8', '8.3', 'Convert between units of length, area, volume and capacity', 3),
+  ('4024', '8', '8.1', 'Use the probability scale and find the probability of a single event', 1),
+  ('4024', '8', '8.2', 'Use relative frequency as an estimate of probability and find expected frequency', 2),
+  ('4024', '8', '8.3', 'Find probabilities of combined events with diagrams, tables and tree diagrams', 3),
 
-  ('4024', '9', '9.1', 'Find the gradient, length and midpoint of a line segment', 1),
-  ('4024', '9', '9.2', 'Find and use the equation of a straight line', 2),
-  ('4024', '9', '9.3', 'Use gradients to recognise parallel and perpendicular lines', 3),
-
-  ('4024', '10', '10.1', 'Use sine, cosine and tangent in right-angled triangles', 1),
-  ('4024', '10', '10.2', 'Use the sine rule, cosine rule and area formula for any triangle', 2),
-  ('4024', '10', '10.3', 'Solve problems with bearings and angles of elevation and depression', 3),
-  ('4024', '10', '10.4', 'Solve three-dimensional problems using Pythagoras and trigonometry', 4),
-
-  ('4024', '11', '11.1', 'Write vectors in column form and use vector notation', 1),
-  ('4024', '11', '11.2', 'Add and subtract vectors and multiply a vector by a scalar', 2),
-  ('4024', '11', '11.3', 'Use vectors to solve geometric problems, including position vectors and parallel lines', 3),
-
-  ('4024', '12', '12.1', 'Add, subtract and multiply matrices, and find the determinant and inverse of a 2 by 2 matrix', 1),
-  ('4024', '12', '12.2', 'Describe and perform reflections, rotations, translations and enlargements', 2),
-  ('4024', '12', '12.3', 'Use matrices to represent and combine transformations', 3),
-
-  ('4024', '13', '13.1', 'Calculate the probability of a single event', 1),
-  ('4024', '13', '13.2', 'Find the probability of combined events using lists, tables and tree diagrams', 2),
-  ('4024', '13', '13.3', 'Use relative frequency to estimate probability', 3),
-
-  ('4024', '14', '14.1', 'Collect and organise data in tally charts and frequency tables', 1),
-  ('4024', '14', '14.2', 'Draw and interpret bar charts, pie charts, histograms and cumulative frequency graphs', 2),
-  ('4024', '14', '14.3', 'Calculate the mean, median, mode and range, including from grouped data', 3),
-  ('4024', '14', '14.4', 'Compare data sets using averages and measures of spread', 4),
+  ('4024', '9', '9.1', 'Classify and tabulate statistical data', 1),
+  ('4024', '9', '9.2', 'Read and compare data from tables and statistical diagrams', 2),
+  ('4024', '9', '9.3', 'Calculate averages and measures of spread, including from grouped data', 3),
+  ('4024', '9', '9.4', 'Draw and interpret bar charts, pie charts, pictograms and frequency tables', 4),
+  ('4024', '9', '9.5', 'Draw and interpret scatter diagrams and a line of best fit', 5),
+  ('4024', '9', '9.6', 'Use cumulative frequency diagrams to estimate the median, quartiles and interquartile range', 6),
+  ('4024', '9', '9.7', 'Draw and interpret histograms and calculate with frequency density', 7),
 
   -- Physics 5054
   ('5054', '1', '1.1', 'Measure length, volume and time with suitable instruments and read scales accurately', 1),
@@ -240,5 +247,40 @@ join public.subjects s on s.code = v.subject_code
 join public.topics t on t.subject_id = s.id and t.code = v.topic_code
 on conflict (topic_id, code) do update
   set statement = excluded.statement, sort_order = excluded.sort_order;
+
+-- Drop 4024 points and topics that the current syllabus no longer uses.
+delete from public.syllabus_points sp
+using public.topics t, public.subjects s
+where sp.topic_id = t.id
+  and t.subject_id = s.id
+  and s.code = '4024'
+  and (t.code, sp.code) not in (
+    select v.topic_code, v.point_code
+    from (values
+      ('1', '1.1'), ('1', '1.2'), ('1', '1.3'), ('1', '1.4'), ('1', '1.5'),
+      ('1', '1.6'), ('1', '1.7'), ('1', '1.8'), ('1', '1.9'), ('1', '1.10'),
+      ('1', '1.11'), ('1', '1.12'), ('1', '1.13'), ('1', '1.15'), ('1', '1.16'),
+      ('1', '1.17'), ('1', '1.18'),
+      ('2', '2.1'), ('2', '2.2'), ('2', '2.3'), ('2', '2.4'), ('2', '2.5'),
+      ('2', '2.6'), ('2', '2.7'), ('2', '2.8'), ('2', '2.9'), ('2', '2.10'),
+      ('2', '2.11'), ('2', '2.12'),
+      ('3', '3.1'), ('3', '3.2'), ('3', '3.3'), ('3', '3.4'), ('3', '3.5'),
+      ('3', '3.6'), ('3', '3.7'),
+      ('4', '4.1'), ('4', '4.2'), ('4', '4.3'), ('4', '4.4'), ('4', '4.5'),
+      ('4', '4.6'), ('4', '4.7'), ('4', '4.8'),
+      ('5', '5.1'), ('5', '5.2'), ('5', '5.3'), ('5', '5.4'), ('5', '5.5'),
+      ('6', '6.1'), ('6', '6.2'), ('6', '6.3'), ('6', '6.4'),
+      ('7', '7.1'), ('7', '7.2'), ('7', '7.3'), ('7', '7.4'),
+      ('8', '8.1'), ('8', '8.2'), ('8', '8.3'),
+      ('9', '9.1'), ('9', '9.2'), ('9', '9.3'), ('9', '9.4'), ('9', '9.5'),
+      ('9', '9.6'), ('9', '9.7')
+    ) as v (topic_code, point_code)
+  );
+
+delete from public.topics t
+using public.subjects s
+where t.subject_id = s.id
+  and s.code = '4024'
+  and t.code not in ('1', '2', '3', '4', '5', '6', '7', '8', '9');
 
 commit;
